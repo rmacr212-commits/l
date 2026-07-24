@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمل الموسيقى السحري - إشراف عمو داريل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #311042);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px auto;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+            animation: pulseAvatar 3s infinite;
+        }
+
+        @keyframes pulseAvatar {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(168, 85, 247, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(168, 85, 247, 0.6); }
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #a855f7;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 12px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #9333ea, #c084fc);
+            color: white;
+            box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(147, 51, 234, 0.6);
+        }
+
+        .btn-paste {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .btn-paste:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        #status {
+            margin-top: 15px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #c084fc;
+            animation: spin 1s ease-in-out infinite;
+            margin: 10px auto 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- صورتي المتحركة -->
+        <div class="avatar-container">
+            <img src="{{ url_for('static', filename='daryl.png') }}" alt="داريل" class="avatar">
+        </div>
+
+        <h2>محمل الموسيقى لعيونك</h2>
+        <p>ضع رابط الفيديو، ودع عمو داريل يحوله لأغنية MP3 فوراً!</p>
+
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="الصق الرابط هنا (يوتيوب وغيرها)...">
+        </div>
+
+        <button class="btn btn-paste" onclick="pasteText()">لصق الرابط من الحافظة</button>
+        <button class="btn btn-download" onclick="startDownload()">تحميل MP3 الآن 🎵</button>
+
+        <div class="loading" id="loadingSpinner"></div>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        async function pasteText() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('urlInput').value = text;
+            } catch (err) {
+                alert('عذراً، لم نتمكن من الوصول للحافظة تلقائياً. استخدم Ctrl+V');
+            }
+        }
+
+        async function startDownload() {
+            const url = document.getElementById('urlInput').value;
+            const statusDiv = document.getElementById('status');
+            const spinner = document.getElementById('loadingSpinner');
+
+            if (!url) {
+                statusDiv.style.color = '#f87171';
+                statusDiv.innerText = 'الرجاء وضع الرابط أولاً يا غالي!';
+                return;
+            }
+
+            statusDiv.style.color = '#c084fc';
+            statusDiv.innerText = 'جاري معالجة الأغنية لعيونك، انتظر لحظات...';
+            spinner.style.display = 'block';
+
+            try {
+                const response = await fetch('/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+                
+                const result = await response.json();
+                spinner.style.display = 'none';
+
+                if (result.status === 'success') {
+                    statusDiv.style.color = '#4ade80';
+                    statusDiv.innerText = 'تم تجهيز الأغنية! بدأت تنزل بجهازك 📥';
+                    
+                    // فتح رابط التنزيل المباشر حتى تظهر أيقونة التحميل فوق بالمتصفح
+                    window.location.href = result.download_url;
+                } else {
+                    statusDiv.style.color = '#f87171';
+                    statusDiv.innerText = result.message;
+                }
+            } catch (err) {
+                spinner.style.display = 'none';
+                statusDiv.style.color = '#f87171';
+                statusDiv.innerText = 'حدث خطأ في الاتصال بالخادم!';
+            }
+        }
+    </script>
+</body>
+</html>
